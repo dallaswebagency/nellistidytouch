@@ -99,7 +99,7 @@ h1,h2,h3,h4{font-family:var(--display);line-height:1.05;margin:0;letter-spacing:
 
 .pane{position:relative;aspect-ratio:1.08/1;z-index:1}
 .pane-frame{position:absolute;inset:0;clip-path:url(#cloudClip);-webkit-clip-path:url(#cloudClip)}
-.pane-frame img{width:100%;height:100%;object-fit:cover;object-position:30% 50%}
+.pane-frame img{width:100%;height:100%;object-fit:cover;object-position:18% 50%}
 .pane-frame canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
 .pane-frame canvas:active{cursor:grabbing}
 .pane-hint{position:absolute;left:8%;bottom:6%;z-index:3;display:flex;align-items:center;gap:10px;background:#fff;color:var(--harbour);padding:10px 16px 10px 10px;border-radius:999px;font-weight:700;font-size:14px;box-shadow:0 14px 30px -12px rgba(0,0,0,.45);transition:opacity .4s, transform .4s}
@@ -443,7 +443,7 @@ form.quote-form{padding:56px 52px;display:grid;grid-template-columns:1fr 1fr;gap
 
     <div class="pane">
       <div class="pane-frame">
-        <img src="images/hero-spray.webp" alt="Gloved hand spraying a turquoise bottle of cleaner">
+        <img src="images/hero-window.webp" alt="Yellow-gloved hand spraying cleaner on a window overlooking an Edmonton street">
         <canvas id="fog" aria-hidden="true"></canvas>
       </div>
       <div class="pane-hint" id="paneHint"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 14c3-6 6 2 9-4s5 2 7-2"/></svg></b>Drag to wipe the glass</div>
@@ -697,7 +697,7 @@ form.quote-form{padding:56px 52px;display:grid;grid-template-columns:1fr 1fr;gap
     // blurred copy of the photo = fogged glass
     if (heroImg.complete && heroImg.naturalWidth){
       var iw=heroImg.naturalWidth, ih=heroImg.naturalHeight, sc=Math.max(W/iw,H/ih), dw=iw*sc, dh=ih*sc;
-      ctx.filter='blur(16px) saturate(.7)'; ctx.drawImage(heroImg,(W-dw)*.3,(H-dh)/2,dw,dh); ctx.filter='none';
+      ctx.filter='blur(16px) saturate(.7)'; ctx.drawImage(heroImg,(W-dw)*.18,(H-dh)/2,dw,dh); ctx.filter='none';
     }
     ctx.fillStyle='rgba(232,246,248,.62)'; ctx.fillRect(0,0,W,H);
     for (var i=0;i<1100;i++){ // condensation
@@ -757,11 +757,11 @@ form.quote-form{padding:56px 52px;display:grid;grid-template-columns:1fr 1fr;gap
   };
   var svcs = [
     {k:'deep', t:'Deep Cleaning', d:'Our deep cleaning service ensures a thorough top-to-bottom clean, leaving no nook or cranny untouched.', u:'https://nellistidytouch.com/deep-cleaning/', img:'images/deep-cleaning.webp', alt:'Gloved hand scrubbing a floor clean'},
-    {k:'move', t:'Move In & Out', d:'We provide comprehensive move-in/move-out cleaning to make your transition smooth and stress-free.', u:'https://nellistidytouch.com/move-in-out-cleaning/', img:'', alt:''},
-    {k:'bnb', t:'Airbnb Turnover', d:'Our Airbnb turnover service guarantees your property is immaculate and ready for the next guest.', u:'https://nellistidytouch.com/airbnb-turnover/', img:'', alt:''},
-    {k:'rec', t:'Recurring Home Maintenance', d:'Maintain a consistently clean home with our tailored weekly, bi-weekly, or monthly cleaning services.', u:'https://nellistidytouch.com/recurring-home-services/', img:'images/hero-spray.webp', alt:'Turquoise spray bottle in a yellow-gloved hand'},
+    {k:'move', t:'Move In & Out', d:'We provide comprehensive move-in/move-out cleaning to make your transition smooth and stress-free.', u:'https://nellistidytouch.com/move-in-out-cleaning/', img:'images/svc-move.webp', alt:'Empty, freshly cleaned apartment with moving boxes by the door'},
+    {k:'bnb', t:'Airbnb Turnover', d:'Our Airbnb turnover service guarantees your property is immaculate and ready for the next guest.', u:'https://nellistidytouch.com/airbnb-turnover/', img:'images/svc-airbnb.webp', alt:'Freshly made guest bed with folded towels and a welcome card'},
+    {k:'rec', t:'Recurring Home Maintenance', d:'Maintain a consistently clean home with our tailored weekly, bi-weekly, or monthly cleaning services.', u:'https://nellistidytouch.com/recurring-home-services/', img:'images/svc-recurring.webp', alt:'Yellow-gloved hand wiping a glass coffee table in a bright living room'},
     {k:'cust', t:'Customized Cleaning Solutions', d:'We offer personalized cleaning solutions to meet the specific needs and preferences of your unique home.', u:'https://nellistidytouch.com/customized-cleaning-solutions/', img:'images/sink-before-after.webp', alt:'Bathroom sink shown half dirty, half clean'},
-    {k:'laun', t:'Home Laundry Services', d:'Enjoy the ease of always having fresh, clean clothes with our meticulous weekly, bi-weekly, or monthly laundry service, tailored to fit your schedule.', u:'https://nellistidytouch.com/home-laundry-services/', img:'', alt:''}
+    {k:'laun', t:'Home Laundry Services', d:'Enjoy the ease of always having fresh, clean clothes with our meticulous weekly, bi-weekly, or monthly laundry service, tailored to fit your schedule.', u:'https://nellistidytouch.com/home-laundry-services/', img:'images/svc-laundry.webp', alt:'Yellow-gloved hands folding fresh turquoise towels'}
   ];
   var list = document.getElementById('svcList'), stage = document.getElementById('svcStage');
   function svgI(k, cls){ return '<svg class="'+(cls||'')+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+ico[k]+'</svg>'; }
@@ -789,7 +789,7 @@ form.quote-form{padding:56px 52px;display:grid;grid-template-columns:1fr 1fr;gap
   }
   Array.prototype.forEach.call(items, function(li, i){
     li.querySelector('button').addEventListener('click', function(){ activate(i); });
-    li.addEventListener('mouseenter', function(){ if (fine.matches) activate(i); });
+    li.addEventListener('mousemove', function(){ if (fine.matches && !li.classList.contains('active')) activate(i); });
   });
 
   /* ---- testimonials ---- */
